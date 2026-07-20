@@ -1,0 +1,31 @@
+{
+  "name": "hotstufftradingbot",
+  "version": "1.0.0",
+  "description": "ICT/SMC trading bot for Hotstuff mainnet perps (same style as lightertradingbot)",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --outfile=dist/index.js --format=cjs && esbuild src/positions.ts --bundle --platform=node --outfile=dist/positions.js --format=cjs",
+    "start": "node dist/index.js",
+    "positions": "node dist/positions.js",
+    "bot": "bash bot.sh",
+    "bot:status": "bash bot.sh status",
+    "bot:start": "bash bot.sh start",
+    "bot:stop": "bash bot.sh stop",
+    "bot:restart": "bash bot.sh restart",
+    "bot:logs": "bash bot.sh logs"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@hotstuff-labs/ts-sdk": "^0.1.2-beta.1",
+    "dotenv": "^17.4.2",
+    "viem": "^2.55.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "esbuild": "^0.28.1",
+    "typescript": "^5.9.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true
+  }
+}
